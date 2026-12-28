@@ -45,8 +45,70 @@
 <canvas id="trail" aria-hidden="true"></canvas>
 <div class="scroll-fuse" aria-hidden="true"><i id="scrollFuse"></i></div>
 <div class="cursor" id="cursor" aria-hidden="true">
-  <svg class="cursor-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><path d="M32 2v10M32 52v10M2 32h10M52 32h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-  <svg class="cursor-dot" viewBox="0 0 12 12"><circle cx="6" cy="6" r="3" fill="currentColor"/></svg>
+  <svg class="cursor-sight" viewBox="0 0 140 140">
+    <defs>
+      <radialGradient id="scopeGlass" cx="36%" cy="30%" r="72%">
+        <stop offset="0" stop-color="#e7f2d4" stop-opacity=".22"/>
+        <stop offset=".38" stop-color="#8aa06a" stop-opacity=".08"/>
+        <stop offset=".78" stop-color="#1a2414" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#070906" stop-opacity=".38"/>
+      </radialGradient>
+      <linearGradient id="scopeMetal" x1=".15" y1="0" x2=".9" y2="1">
+        <stop offset="0" stop-color="#b7b1a4"/>
+        <stop offset=".18" stop-color="#6e6a60"/>
+        <stop offset=".42" stop-color="#2c2a26"/>
+        <stop offset=".62" stop-color="#8a8478"/>
+        <stop offset=".82" stop-color="#3a3832"/>
+        <stop offset="1" stop-color="#1c1b18"/>
+      </linearGradient>
+      <linearGradient id="scopeRim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e4dfd2"/>
+        <stop offset=".45" stop-color="#7a756a"/>
+        <stop offset="1" stop-color="#12110f"/>
+      </linearGradient>
+      <radialGradient id="scopeWell" cx="50%" cy="50%" r="50%">
+        <stop offset=".72" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+      </radialGradient>
+    </defs>
+    <circle cx="70" cy="70" r="66" fill="#141310"/>
+    <circle cx="70" cy="70" r="64.5" fill="url(#scopeMetal)"/>
+    <circle cx="70" cy="70" r="61" fill="none" stroke="#0a0908" stroke-width="5" stroke-dasharray="1.6 2.4" opacity=".85"/>
+    <circle cx="70" cy="70" r="56.5" fill="none" stroke="url(#scopeRim)" stroke-width="3.4"/>
+    <circle cx="70" cy="70" r="53" fill="#090b08"/>
+    <circle cx="70" cy="70" r="51.2" fill="url(#scopeGlass)"/>
+    <circle cx="70" cy="70" r="51.2" fill="url(#scopeWell)"/>
+    <circle cx="70" cy="70" r="51.2" fill="none" stroke="#2a3124" stroke-width="1.4"/>
+    <path d="M32 46c10-16 28-24 44-20" fill="none" stroke="#f7ffe9" stroke-opacity=".34" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M40 40c6-8 16-13 26-14" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.2" stroke-linecap="round"/>
+    <g stroke="#0c0d0a" stroke-width="1.35">
+      <path d="M70 20v38M70 82v38M20 70h38M82 70h38"/>
+    </g>
+    <g stroke="#f2f6e6" stroke-opacity=".92" stroke-width=".85">
+      <path d="M70 20v38M70 82v38M20 70h38M82 70h38"/>
+    </g>
+    <g fill="#f2f6e6">
+      <circle cx="70" cy="40" r="1.25"/><circle cx="70" cy="48" r="1.25"/><circle cx="70" cy="56" r="1.25"/>
+      <circle cx="70" cy="84" r="1.25"/><circle cx="70" cy="92" r="1.25"/><circle cx="70" cy="100" r="1.25"/>
+      <circle cx="40" cy="70" r="1.25"/><circle cx="48" cy="70" r="1.25"/><circle cx="56" cy="70" r="1.25"/>
+      <circle cx="84" cy="70" r="1.25"/><circle cx="92" cy="70" r="1.25"/><circle cx="100" cy="70" r="1.25"/>
+    </g>
+    <circle cx="70" cy="70" r="3.1" fill="none" stroke="#ff3a22" stroke-width="1.1"/>
+    <circle cx="70" cy="70" r="1.35" fill="#ff4a2a"/>
+    <circle cx="70" cy="70" r=".55" fill="#ffe1d6"/>
+    <g fill="#cfc8b8" stroke="#2a2824" stroke-width=".6">
+      <circle cx="70" cy="8.2" r="3.1"/>
+      <circle cx="70" cy="131.8" r="3.1"/>
+      <circle cx="8.2" cy="70" r="3.1"/>
+      <circle cx="131.8" cy="70" r="3.1"/>
+    </g>
+    <g stroke="#3a3832" stroke-width=".7">
+      <path d="M68.2 8.2h3.6M70 6.4v3.6"/>
+      <path d="M68.2 131.8h3.6M70 130v3.6"/>
+      <path d="M6.4 70h3.6M8.2 68.2v3.6"/>
+      <path d="M130 70h3.6M131.8 68.2v3.6"/>
+    </g>
+  </svg>
   <span class="cursor-lock">LOCK</span>
 </div>
 <div class="flash" id="flash" aria-hidden="true"></div>
@@ -82,9 +144,9 @@
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="bombs" aria-hidden="true">
-      <svg class="bomb bm1" viewBox="0 0 24 24"><use href="#i-bomb"/></svg>
-      <svg class="bomb bm2" viewBox="0 0 24 24"><use href="#i-bomb"/></svg>
-      <svg class="bomb bm3" viewBox="0 0 24 24"><use href="#i-bomb"/></svg>
+      <img class="bomb bm1" src="assets/img/fx-bomb.webp" alt="">
+      <img class="bomb bm2" src="assets/img/fx-bomb.webp" alt="">
+      <img class="bomb bm3" src="assets/img/fx-bomb.webp" alt="">
     </div>
 
     <div class="wrap hero-in">
@@ -113,9 +175,9 @@
       </div>
     </div>
     <div class="flyover" aria-hidden="true">
-      <svg class="jet jt1" viewBox="0 0 24 24"><use href="#i-jet"/></svg>
-      <svg class="jet jt2" viewBox="0 0 24 24"><use href="#i-jet"/></svg>
-      <svg class="jet jt3" viewBox="0 0 24 24"><use href="#i-jet"/></svg>
+      <img class="jet jt1" src="assets/img/fx-jet.webp" alt="">
+      <img class="jet jt2" src="assets/img/fx-jet.webp" alt="">
+      <img class="jet jt3" src="assets/img/fx-jet.webp" alt="">
     </div>
     <div class="hero-caption"><svg class="ic"><use href="#i-siren"/></svg> LIVE FROM THE BLAST ZONE</div>
   </section>
@@ -155,7 +217,7 @@
           </ul>
         </div>
         <figure class="meme-fig">
-          <img src="assets/img/blast-fire.webp" alt="The Earth mascot running toward the camera with its phone while a wall of cartoon fire and bombs explodes behind it" width="1280" height="720">
+          <img src="assets/img/blast-fire.webp" alt="The Earth mascot running toward the camera with its phone while a wall of real fire and falling aerial bombs explodes behind it" width="1280" height="720">
           <figcaption><span>BLAST LOG</span> Running from the timeline. Still checking the chart.</figcaption>
         </figure>
       </div>
@@ -174,15 +236,15 @@
       </div>
       <div class="blast-grid">
         <button class="blast-card" type="button" data-boom>
-          <img src="assets/img/blast-hero.webp" alt="The Earth mascot shocked in front of a giant cartoon explosion with bombs falling around it" width="1280" height="720">
+          <img src="assets/img/blast-hero.webp" alt="The Earth mascot shocked in front of a giant realistic mushroom cloud with steel aerial bombs falling around it" width="1280" height="720">
           <span class="blast-label"><svg class="ic"><use href="#i-burst"/></svg><b>Shockwave</b><small>The timeline reacts</small></span>
         </button>
         <button class="blast-card" type="button" data-boom>
-          <img src="assets/img/blast-bomb.webp" alt="The Earth mascot riding a giant cartoon bomb with a lit fuse through a fiery sky" width="1280" height="720">
+          <img src="assets/img/blast-bomb.webp" alt="The Earth mascot riding a giant realistic steel bomb with a lit fuse through a fiery sky" width="1280" height="720">
           <span class="blast-label"><svg class="ic"><use href="#i-bomb"/></svg><b>Bomb Ride</b><small>Fuse is lit</small></span>
         </button>
         <button class="blast-card" type="button" data-boom>
-          <img src="assets/img/blast-nuke.webp" alt="The Earth mascot in sunglasses standing cool in front of a huge cartoon mushroom cloud" width="1280" height="720">
+          <img src="assets/img/blast-nuke.webp" alt="The Earth mascot in sunglasses standing cool in front of a huge realistic mushroom cloud" width="1280" height="720">
           <span class="blast-label"><svg class="ic"><use href="#i-nuke"/></svg><b>Mushroom Cloud</b><small>Too cool to panic</small></span>
         </button>
       </div>
@@ -206,8 +268,8 @@
   <!-- FRONT LINES -->
   <section class="sec front" id="front">
     <div class="front-sky" aria-hidden="true">
-      <svg class="sky-jet sj1" viewBox="0 0 24 24"><use href="#i-jet"/></svg>
-      <svg class="sky-jet sj2" viewBox="0 0 24 24"><use href="#i-jet"/></svg>
+      <img class="sky-jet sj1" src="assets/img/fx-jet.webp" alt="">
+      <img class="sky-jet sj2" src="assets/img/fx-jet.webp" alt="">
     </div>
     <div class="wrap">
       <div class="sec-head row">
@@ -215,23 +277,23 @@
           <span class="sec-no">03 / FRONT LINES</span>
           <h2>Robots march.<br><em>Jets scream. Memes panic.</em></h2>
         </div>
-        <p class="sec-side">The WW3 timeline, fully mobilized: a cartoon robot army on the ground, a cartoon air force overhead, and every meme character losing it.</p>
+        <p class="sec-side">The WW3 timeline, fully mobilized: a real-looking robot army on the ground, a real-looking air force overhead, and every meme character losing it.</p>
       </div>
 
       <article class="front-wide reveal" data-parallax>
         <div class="front-media">
-          <img src="assets/img/front-robots.webp" alt="A marching army of chunky cartoon battle robots with glowing orange eyes crossing a burning battlefield under falling cartoon bombs" width="1280" height="720">
+          <img src="assets/img/front-robots.webp" alt="A marching army of realistic armored battle robots with glowing orange eyes crossing a burning battlefield" width="1280" height="720">
         </div>
         <div class="front-hud" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <div class="front-copy">
           <span class="front-tag"><svg class="ic"><use href="#i-robot"/></svg>GROUND UNIT</span>
           <h3>The robotic army</h3>
-          <p>Boxy cartoon bots with glowing eyes stomp in formation every time WW3 starts trending.</p>
+          <p>Heavy armored battle robots with glowing eyes march in formation every time WW3 starts trending.</p>
         </div>
         <div class="march" aria-hidden="true">
           <div class="march-track">
-            <svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg>
-            <svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg><svg class="ic"><use href="#i-robot"/></svg>
+            <img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt="">
+            <img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt=""><img class="march-bot" src="assets/img/fx-robot.webp" alt="">
           </div>
         </div>
       </article>
@@ -239,17 +301,17 @@
       <div class="front-pair">
         <article class="front-card air reveal">
           <div class="front-media">
-            <img src="assets/img/front-airforce.webp" alt="A squadron of chunky cartoon fighter jets dropping round cartoon bombs while the helmeted Earth mascot watches in shock with its phone" width="1280" height="720">
+            <img src="assets/img/front-airforce.webp" alt="A squadron of realistic fighter jets dropping steel aerial bombs while the helmeted Earth mascot watches in shock with its phone" width="1280" height="720">
           </div>
           <div class="front-copy">
             <span class="front-tag"><svg class="ic"><use href="#i-jet"/></svg>AIR UNIT</span>
             <h3>The air force</h3>
-            <p>Toy-like jets roar over the feed, contrails blazing, while the helmeted Earth checks the chart one more time.</p>
+            <p>Real-looking fighter jets roar over the feed, afterburners blazing, while the helmeted Earth checks the chart one more time.</p>
           </div>
         </article>
         <article class="front-card fear reveal">
           <div class="front-media">
-            <img src="assets/img/front-fear.webp" alt="Scared cartoon meme characters: a helmeted dog hiding under a table, the shocked helmeted Earth with its phone, a frightened fluffy cat and a panicking green frog, with cartoon bombs falling behind them" width="1280" height="720">
+            <img src="assets/img/front-fear.webp" alt="Scared meme characters: a helmeted dog hiding under a table, the shocked helmeted Earth with its phone, a frightened fluffy cat and a panicking green frog, with a real firestorm and falling aerial bombs behind them" width="1280" height="720">
           </div>
           <div class="front-copy">
             <span class="front-tag"><svg class="ic"><use href="#i-fear"/></svg>PANIC UNIT</span>
@@ -335,8 +397,8 @@
         </dl>
       </div>
       <figure class="intel-art">
-        <img src="assets/img/blast-nuke.webp" alt="The Earth mascot in sunglasses in front of a cartoon mushroom cloud" width="1280" height="720">
-        <img class="intel-mascot" src="assets/img/blast-mascot.webp" alt="The Earth mascot holding a lit cartoon bomb and its phone, standing in flames" width="864" height="860">
+        <img src="assets/img/blast-nuke.webp" alt="The Earth mascot in sunglasses in front of a realistic mushroom cloud" width="1280" height="720">
+        <img class="intel-mascot" src="assets/img/blast-mascot.webp" alt="The Earth mascot holding a realistic steel bomb with a lit fuse and its phone, standing in flames" width="864" height="860">
       </figure>
     </div>
   </section>
@@ -359,7 +421,7 @@
   <div class="hazard" aria-hidden="true"></div>
   <div class="wrap foot-in">
     <div class="foot-brand"><img src="assets/img/blast-mascot.webp" alt="" width="44" height="44"><span>WORLD WAR 3 <b>$WW3</b></span></div>
-    <p class="foot-note">$WW3 is a meme coin on Ethereum made for fun. The explosions are cartoon meme art. It is not affiliated with any government, and it is not financial advice. Always verify the contract address on this site.</p>
+    <p class="foot-note">$WW3 is a meme coin on Ethereum made for fun. The war scenes are imagined meme art. It is not affiliated with any government, and it is not financial advice. Always verify the contract address on this site.</p>
     <span class="foot-ca">CA: TBA</span>
   </div>
 </footer>
