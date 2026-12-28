@@ -11,8 +11,8 @@
   var toast=document.getElementById('toast'), tt;
   function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},2200);}
   document.getElementById('copyBtn').addEventListener('click',function(){
-    var text='CA: TBA';
-    function done(){showToast('Copied "CA: TBA". The official contract is coming soon.');}
+    var text='0x708b49fd9f1a42a2ab934629506ed54bf8bf8bba';
+    function done(){showToast('Contract address copied.');}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done);}else{done();}
   });
 
