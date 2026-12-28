@@ -485,7 +485,7 @@ html.motion .reveal.in{opacity:1;transform:none}
 .foot-note{min-width:0}
 @media (min-width:641px){.foot-ca{white-space:nowrap}}
 
-/* Header stays on one line after the Telegram link was removed (Dec 28, 2026) */
+/* Header stays on one line (Dec 28, 2026) */
 .brand{flex-shrink:0}
 .brand-txt b{white-space:nowrap}
 @media (min-width:641px) and (max-width:900px){
